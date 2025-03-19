@@ -1,11 +1,16 @@
 import os
 import sys
+from typing import TypedDict
+
 
 root_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.append(root_dir)
 
+from common_condition_functions import (
+    is_recent_and_not_in_list_to_ignore,
+)
 from MailProcessor import MailProcessor
-from utils import check_and_delete_mails
+from utils import check_and_delete_mails, get_current_utc_time
 
 
 class TestMailProcessor(MailProcessor):
@@ -20,6 +25,12 @@ class TestMailProcessor(MailProcessor):
         self.lang = lang
         self.title = f"[{lang.upper()}] Newsletter: {subject_context}"
         self.body = f"Hello!\n\nThis is an automated message about {subject_context}.\n\nRegards."
+
+
+# Usage of TypedDict is better to avoid really avoidable errors at runtime
+class ConditionArgs(TypedDict):
+    known_senders: list[str]
+    threshold_time: int
 
 
 def main():
@@ -44,14 +55,20 @@ def main():
     test_recipients = ["cyrilgendarme@gmail.com", "cyrilgendarme123@gmail.com"]
     processor.send_emails(test_recipients)
 
-    # Example mails_db list with known non-automated senders to skip deleting
-    known_senders = ["trusted_sender@example.com"]
+    # Stronger typing
+    condition_args: ConditionArgs = {
+        "known_senders": ["trusted_sender@example.com"],
+        "threshold_time": 5,
+    }
+
     check_and_delete_mails(
         imap_server="mail.belgae.be",
         email_address=EMAIL_ADDRESS,
         email_password=EMAIL_PASSWORD,
-        mails_db=known_senders,
-        condition_function=is_recent_auto_response,
+        box_name="inbox",
+        condition_function=is_recent_and_not_in_list_to_ignore,
+        condition_function_args=condition_args,
+        search_criterion_prefilter=f'SINCE "{get_current_utc_time().strftime("%d-%b-%Y")}"',
     )
 
 
