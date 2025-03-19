@@ -1,0 +1,16 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug (TestmailProcessor)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/TestmailProcessor.py",
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "stopOnEntry": false,
+            "internalConsoleOptions": "openOnSessionStart",
+            "logToFile": false
+        }
+    ]
+}
