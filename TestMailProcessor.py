@@ -7,7 +7,7 @@ root_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.append(root_dir)
 
 from MailProcessor import MailProcessor
-from utils import get_current_utc_time
+from utils import get_current_utc_time, check_and_delete_mails
 
 
 class TestMailProcessor(MailProcessor):
@@ -72,8 +72,12 @@ def main():
 
     # Example mails_db list with known non-automated senders to skip deleting
     known_senders = ["trusted_sender@example.com"]
-    processor.check_and_delete_mails(
-        mails_db=known_senders, condition_function=is_recent_auto_response
+    check_and_delete_mails(
+        imap_server="mail.belgae.be",
+        email_address=EMAIL_ADDRESS,
+        email_password=EMAIL_PASSWORD,
+        mails_db=known_senders,
+        condition_function=is_recent_auto_response,
     )
 
 
