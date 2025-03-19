@@ -9,7 +9,7 @@ from typing import List
 root_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.append(root_dir)
 
-import mail_utils as utils
+import utils as utils
 
 
 class MailProcessor(ABC):
