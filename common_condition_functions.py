@@ -59,7 +59,7 @@ def is_in_list_to_ignore(
         "known_senders"
     ]  # Gotta be hardcoded at some point in call
 
-    if from_ not in known_senders:
+    if from_ in known_senders:
         return True
 
     return False

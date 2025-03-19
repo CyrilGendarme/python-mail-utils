@@ -107,6 +107,8 @@ def check_and_delete_mails(
         # Prefilter, to avoid fetching all emails
         email_ids = search_emails(mail, search_criterion_prefilter)
 
+        print(f"Found {len(email_ids)} emails.")
+
         if not email_ids:
             print("No emails found.")
             return
@@ -121,7 +123,6 @@ def check_and_delete_mails(
                 # Delete the email if conditions are met
                 if condition_function(msg, condition_function_args):
                     delete_email(mail, email_id)
-                    print(f"Deleted email: {msg}")
 
             except Exception as e:
                 print(f"Error fetching email with ID {email_id}: {e}")
