@@ -26,6 +26,19 @@ class TestMailProcessor(MailProcessor):
         self.title = f"[{lang.upper()}] Newsletter: {subject_context}"
         self.body = f"Hello!\n\nThis is an automated message about {subject_context}.\n\nRegards."
 
+    def check_and_delete_mails():
+        condition_args: ConditionArgs = {
+            "known_senders": ["trusted_sender@example.com"],
+            "threshold_time": 5,
+        }
+
+        super().check_and_delete_mails(
+            box_name="inbox",
+            condition_function=is_recent_and_not_in_list_to_ignore,
+            condition_function_args=condition_args,
+            search_criterion_prefilter=f'SINCE "{get_current_utc_time().strftime("%d-%b-%Y")}"',
+        )
+
 
 # Usage of TypedDict is better to avoid really avoidable errors at runtime
 class ConditionArgs(TypedDict):
@@ -55,21 +68,7 @@ def main():
     test_recipients = ["cyrilgendarme@gmail.com", "cyrilgendarme123@gmail.com"]
     processor.send_emails(test_recipients)
 
-    # Stronger typing
-    condition_args: ConditionArgs = {
-        "known_senders": ["trusted_sender@example.com"],
-        "threshold_time": 5,
-    }
-
-    check_and_delete_mails(
-        imap_server="mail.belgae.be",
-        email_address=EMAIL_ADDRESS,
-        email_password=EMAIL_PASSWORD,
-        box_name="inbox",
-        condition_function=is_recent_and_not_in_list_to_ignore,
-        condition_function_args=condition_args,
-        search_criterion_prefilter=f'SINCE "{get_current_utc_time().strftime("%d-%b-%Y")}"',
-    )
+    processor.check_and_delete_mails()
 
 
 if __name__ == "__main__":

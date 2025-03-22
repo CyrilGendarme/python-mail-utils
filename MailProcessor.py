@@ -4,7 +4,7 @@ import imaplib
 import os
 import smtplib
 import sys
-from typing import List
+from typing import Callable, List
 
 root_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.append(root_dir)
@@ -32,9 +32,28 @@ class MailProcessor(ABC):
         self.body = ""
         self.title = ""
 
+    # To be overriden
     @abstractmethod
     def set_lang_and_subject(self, *args, **kwargs):
         pass
+
+    # To be overriden with specific args, to simplify call
+    def check_and_delete_mails(
+        self,
+        box_name: str,
+        condition_function: Callable,
+        condition_function_args: dict,
+        search_criterion_prefilter: str = "",
+    ) -> None:
+        utils.check_and_delete_mails(
+            imap_server=self.IMAP_SERVER,
+            email_address=self.EMAIL_ADDRESS,
+            email_password=self.EMAIL_PASSWORD,
+            box_name=box_name,
+            condition_function=condition_function,
+            condition_function_args=condition_function_args,
+            search_criterion_prefilter=search_criterion_prefilter,
+        )
 
     def send_emails(self, to_emails: List[str]) -> None:
         message = utils.create_multipart_message(
