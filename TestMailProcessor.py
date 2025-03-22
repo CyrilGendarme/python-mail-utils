@@ -6,11 +6,11 @@ from typing import TypedDict
 root_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.append(root_dir)
 
-from common_condition_functions import (
+from submodules.python_mail_utils.common_condition_functions import (
     is_recent_and_not_in_emails_list,
 )
-from MailProcessor import MailProcessor
-from utils import get_current_utc_time
+from submodules.python_mail_utils.MailProcessor import MailProcessor
+from submodules.python_mail_utils.utils import get_current_utc_time
 
 
 class TestMailProcessor(MailProcessor):
