@@ -7,10 +7,10 @@ root_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.append(root_dir)
 
 from common_condition_functions import (
-    is_recent_and_not_in_list_to_ignore,
+    is_recent_and_not_in_emails_list,
 )
 from MailProcessor import MailProcessor
-from utils import check_and_delete_mails, get_current_utc_time
+from utils import get_current_utc_time
 
 
 class TestMailProcessor(MailProcessor):
@@ -28,13 +28,13 @@ class TestMailProcessor(MailProcessor):
 
     def check_and_delete_mails():
         condition_args: ConditionArgs = {
-            "known_senders": ["trusted_sender@example.com"],
+            "emails": ["trusted_sender@example.com"],
             "threshold_time": 5,
         }
 
         super().check_and_delete_mails(
             box_name="inbox",
-            condition_function=is_recent_and_not_in_list_to_ignore,
+            condition_function=is_recent_and_not_in_emails_list,
             condition_function_args=condition_args,
             search_criterion_prefilter=f'SINCE "{get_current_utc_time().strftime("%d-%b-%Y")}"',
         )
@@ -42,7 +42,7 @@ class TestMailProcessor(MailProcessor):
 
 # Usage of TypedDict is better to avoid really avoidable errors at runtime
 class ConditionArgs(TypedDict):
-    known_senders: list[str]
+    emails: list[str]
     threshold_time: int
 
 

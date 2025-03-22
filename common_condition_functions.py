@@ -38,7 +38,7 @@ def is_recent(msg: email.message.Message, condition_function_args: dict) -> List
     return False
 
 
-def is_in_list_to_ignore(
+def is_in_emails_list(
     msg: email.message.Message, condition_function_args: dict
 ) -> List[bytes]:
     """
@@ -55,29 +55,27 @@ def is_in_list_to_ignore(
     if not from_:
         return False
 
-    known_senders = condition_function_args[
-        "known_senders"
+    emails = condition_function_args[
+        "emails"
     ]  # Gotta be hardcoded at some point in call
 
-    if from_ in known_senders:
+    if from_ in emails:
         return True
 
     return False
 
 
-def is_recent_and_not_in_list_to_ignore(
+def is_recent_and_not_in_emails_list(
     msg: email.message.Message, condition_function_args: dict
 ) -> List[bytes]:
-    """
-    Condition function that handles searching for recent emails and deletes those that meet certain conditions.
+    return is_recent(msg, condition_function_args) and not is_in_emails_list(
+        msg, condition_function_args
+    )
 
-    Args:
-        mail: The IMAP connection instance.
-        condition_function_args: The mails_db and other required arguments for the condition.
 
-    Returns:
-        A list of email IDs that satisfy the condition.
-    """
-    return is_recent(msg, condition_function_args) and not is_in_list_to_ignore(
+def is_recent_and_in_emails_list(
+    msg: email.message.Message, condition_function_args: dict
+) -> List[bytes]:
+    return is_recent(msg, condition_function_args) and is_in_emails_list(
         msg, condition_function_args
     )
