@@ -1,13 +1,8 @@
 from datetime import timedelta
 import email
-import os
-import sys
 from typing import List
 
-root_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-sys.path.append(root_dir)
-
-from submodules.python_mail_utils.utils import get_current_utc_time, parse_email_date
+from python_mail_utils.utils import get_current_utc_time, parse_email_date
 
 
 def is_recent(msg: email.message.Message, condition_function_args: dict) -> List[bytes]:

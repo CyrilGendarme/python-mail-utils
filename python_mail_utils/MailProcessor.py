@@ -1,15 +1,8 @@
 from abc import ABC, abstractmethod
-from datetime import timedelta
-import imaplib
-import os
 import smtplib
-import sys
 from typing import Callable, List
 
-root_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-sys.path.append(root_dir)
-
-import submodules.python_mail_utils.utils as utils
+import python_mail_utils.utils as utils
 
 
 class MailProcessor(ABC):
