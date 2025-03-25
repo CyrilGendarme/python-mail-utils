@@ -2,3 +2,4 @@ test.py
 **/__pycache__/
 __pycache__/
 .google-cookie
+*.egg-info/

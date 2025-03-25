@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "python-gui"
+version = "1.0.0"
+authors = [{ name = "Cyril Gendarme", email = "cyrilgendarme@email.com" }]
+keywords = ["mails", "emails", "python", "autoresponder"]
+dependencies = [
+    "pytz",
+    "typing; python_version < '3.5'"
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
