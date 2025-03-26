@@ -2,7 +2,7 @@ from datetime import timedelta
 import email
 from typing import List
 
-from python_mail_utils.utils import get_current_utc_time, parse_email_date
+from .utils import get_current_utc_time, parse_email_date
 
 
 def is_recent(msg: email.message.Message, condition_function_args: dict) -> List[bytes]:

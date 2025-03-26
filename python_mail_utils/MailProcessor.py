@@ -2,7 +2,7 @@ from abc import ABC, abstractmethod
 import smtplib
 from typing import Callable, List
 
-import python_mail_utils.utils as utils
+from .utils import create_multipart_message, check_and_delete_mails
 
 
 class MailProcessor(ABC):
@@ -38,7 +38,7 @@ class MailProcessor(ABC):
         condition_function_args: dict,
         search_criterion_prefilter: str = "",
     ) -> None:
-        utils.check_and_delete_mails(
+        check_and_delete_mails(
             imap_server=self.IMAP_SERVER,
             email_address=self.EMAIL_ADDRESS,
             email_password=self.EMAIL_PASSWORD,
@@ -49,7 +49,7 @@ class MailProcessor(ABC):
         )
 
     def send_emails(self, to_emails: List[str]) -> None:
-        message = utils.create_multipart_message(
+        message = create_multipart_message(
             from_email=self.EMAIL_ADDRESS,
             to_emails=to_emails,
             subject=self.title,
@@ -59,7 +59,7 @@ class MailProcessor(ABC):
         self._send_message(message)
 
     def send_email(self, to_email: str):
-        message = utils.create_multipart_message(
+        message = create_multipart_message(
             from_email=self.EMAIL_ADDRESS,
             to_emails=[to_email],
             subject=self.title,
